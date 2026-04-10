@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Produto | MI FITNESS</title>
+<link rel="stylesheet" href="assets/css/style.css"/>
+<style>
+.prod-s{padding:90px 0 80px;}
+.prod-layout{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;}
+.gallery{display:flex;flex-direction:column;gap:10px;}
+.gallery-main{border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--gray-1);cursor:zoom-in;}
+.gallery-main img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.gallery-main:hover img{transform:scale(1.04);}
+.gallery-thumbs{display:flex;gap:8px;}
+.g-thumb{width:68px;height:84px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color .2s;flex-shrink:0;}
+.g-thumb.active{border-color:var(--navy);}
+.g-thumb img{width:100%;height:100%;object-fit:cover;}
+.prod-bc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-3);margin-bottom:14px;}
+.prod-bc a{color:var(--gray-3);transition:color .2s;}.prod-bc a:hover{color:var(--black);}
+.prod-cat{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:8px;}
+.prod-name{font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,36px);font-weight:800;line-height:1.15;margin-bottom:16px;}
+.prod-price{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--navy);}
+.prod-psub{font-size:13px;color:var(--gray-3);margin-bottom:22px;}
+.divider{height:1px;background:var(--gray-2);margin:20px 0;}
+.size-lbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gray-4);margin-bottom:10px;}
+.size-opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.size-btn{width:52px;height:48px;border-radius:8px;border:1.5px solid var(--gray-2);font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--black);transition:border-color .2s,background .2s,color .2s;cursor:pointer;background:#fff;}
+.size-btn:hover{border-color:var(--navy);}
+.size-btn.active{border-color:var(--navy);background:var(--navy);color:#fff;}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;}
+.benefit{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-4);}
+.prod-actions{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.btn-cart-full{flex:1;min-width:200px;padding:16px;border-radius:var(--r-xl);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;border:none;background:var(--black);color:#fff;transition:background .28s,transform .28s;}
+.btn-cart-full:hover{background:var(--navy);transform:translateY(-2px);}
+.btn-wpp-p{flex:0 0 auto;padding:16px 20px;border-radius:var(--r-xl);background:#25d366;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .28s;display:inline-flex;align-items:center;gap:6px;}
+.btn-wpp-p:hover{background:#1eba56;}
+.prod-desc{font-size:15px;line-height:1.8;color:var(--gray-4);}
+.stock-warn{font-size:13px;color:#dc2626;margin-top:12px;font-weight:600;}
+.related-s{padding:60px 0 80px;background:var(--gray-1);}
+@media(max-width:768px){.prod-layout{grid-template-columns:1fr;gap:28px;}.gallery-thumbs{display:none;}.prod-actions{flex-direction:column;}.btn-cart-full{min-width:unset;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav-logo">MI <span>FITNESS</span></a>
+    <div class="nav-links">
+      <a href="index.html">Início</a><a href="loja.html" class="active">Loja</a>
+      <a href="loja.html?cat=legging">Leggings</a><a href="loja.html?cat=conjunto">Conjuntos</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrinho.html" class="btn-cart" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </a>
+      <a href="https://wa.me/5500000000000" target="_blank" class="btn-wpp-nav">WhatsApp</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="index.html">Início</a><a href="loja.html">Loja</a><a href="carrinho.html">Carrinho 🛒</a>
+</div>
+
+<section class="prod-s pt-header">
+  <div class="container">
+    <div id="prod-container"><p style="text-align:center;padding:80px;color:var(--gray-3)">Carregando...</p></div>
+  </div>
+</section>
+
+<section class="related-s">
+  <div class="container">
+    <div class="section-header"><h2 class="section-title">Você também vai amar</h2><a href="loja.html" class="btn-blue">Ver todos</a></div>
+    <div class="product-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><span style="color:rgba(255,255,255,.4)">© 2025 MI FITNESS</span><a href="loja.html" style="color:rgba(255,255,255,.4)">← Voltar à loja</a></div></div>
+</footer>
+<a href="https://wa.me/5500000000000" target="_blank" class="wpp-float" aria-label="WhatsApp" style="font-size:26px;text-decoration:none;">💬</a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mmenu').classList.toggle('open'));
+const cats={legging:'Legging',conjunto:'Conjunto',top:'Top',short:'Short'};
+const p=new URLSearchParams(location.search);
+const prod=getProdutoById(p.get('id'));
+
+if(!prod){
+  document.getElementById('prod-container').innerHTML='<div style="text-align:center;padding:80px"><h2>Produto não encontrado</h2><a href="loja.html" class="btn-blue" style="display:inline-block;margin-top:20px">← Voltar à loja</a></div>';
+} else {
+  document.title=`${prod.nome} | MI FITNESS`;
+  let tamSel=prod.tamanhos[0], imgAtual=0;
+
+  function render(){
+    document.getElementById('prod-container').innerHTML=`
+      <div class="prod-layout">
+        <div class="gallery">
+          <div class="gallery-main"><img src="${prod.imagens[imgAtual]||prod.imagem}" alt="${prod.nome}" id="main-img"/></div>
+          ${prod.imagens.length>1?`<div class="gallery-thumbs">${prod.imagens.map((img,i)=>`<div class="g-thumb${i===imgAtual?' active':''}" onclick="setImg(${i})"><img src="${img}" alt="${prod.nome}"/></div>`).join('')}</div>`:''}
+        </div>
+        <div>
+          <div class="prod-bc"><a href="index.html">Início</a><span>/</span><a href="loja.html">Loja</a><span>/</span><a href="loja.html?cat=${prod.categoria}">${cats[prod.categoria]||prod.categoria}</a></div>
+          <div class="prod-cat">${cats[prod.categoria]||prod.categoria}</div>
+          <h1 class="prod-name">${prod.nome}</h1>
+          <div class="prod-price">${formatarPreco(prod.preco)}</div>
+          <div class="prod-psub">ou 3x de ${formatarPreco(prod.preco/3)} sem juros</div>
+          <div class="divider"></div>
+          <div class="size-lbl">Tamanho: <strong>${tamSel}</strong></div>
+          <div class="size-opts">${prod.tamanhos.map(t=>`<button class="size-btn${t===tamSel?' active':''}" onclick="setTam('${t}')">${t}</button>`).join('')}</div>
+          <div class="benefits">
+            <div class="benefit">🚚 Frete para todo Brasil</div>
+            <div class="benefit">💳 3x sem juros</div>
+            <div class="benefit">🔄 Troca grátis</div>
+            <div class="benefit">✅ Qualidade garantida</div>
+          </div>
+          <div class="prod-actions">
+            <button class="btn-cart-full" onclick="addToCart(prod,tamSel)">🛒 Adicionar ao Carrinho</button>
+            <a href="https://wa.me/5500000000000?text=Oi!%20Interesse%20em:%20${encodeURIComponent(prod.nome)}" target="_blank" class="btn-wpp-p">📱 WhatsApp</a>
+          </div>
+          <div class="divider"></div>
+          <p class="prod-desc">${prod.descricao}</p>
+          ${prod.estoque<10?`<p class="stock-warn">⚠ Últimas ${prod.estoque} unidades!</p>`:''}
+        </div>
+      </div>`;
+  }
+
+  function setImg(i){imgAtual=i;render();}
+  function setTam(t){tamSel=t;render();}
+  window.setImg=setImg; window.setTam=setTam;
+
+  render();
+
+  // Relacionados
+  const rel=PRODUTOS.filter(x=>x.categoria===prod.categoria&&x.id!==prod.id).slice(0,4);
+  document.getElementById('related-grid').innerHTML=rel.map(x=>`<div class="product-card"><div class="product-card-img" onclick="location.href='produto.html?id=${x.id}'">${x.destaque?'<span class="product-card-badge">Destaque</span>':''}<img src="${x.imagem}" alt="${x.nome}" loading="lazy"/></div><div class="product-card-info"><div class="product-card-cat">${cats[x.categoria]||x.categoria}</div><div class="product-card-name">${x.nome}</div><div class="product-card-price">${formatarPreco(x.preco)}<small>em até 3x sem juros</small></div><div class="product-card-actions"><button class="btn-add-cart" onclick="addToCart(getProdutoById(${x.id}),getProdutoById(${x.id}).tamanhos[0])">+ Carrinho</button><button class="btn-view" onclick="location.href='produto.html?id=${x.id}'">👁</button></div></div></div>`).join('');
+}
+</script>
+</body>
+</html>

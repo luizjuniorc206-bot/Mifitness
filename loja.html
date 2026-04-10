@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Loja | MI FITNESS</title>
+<meta name="description" content="Explore toda a linha MI FITNESS: leggings, conjuntos, tops e shorts fitness femininos."/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+<style>
+.page-hero{padding:100px 0 44px;background:var(--black);text-align:center;}
+.page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,60px);font-weight:800;color:#fff;letter-spacing:-.02em;}
+.page-hero p{font-size:14px;color:rgba(255,255,255,.5);margin-top:8px;}
+.bc{display:flex;align-items:center;gap:8px;margin-top:14px;justify-content:center;font-size:12px;color:rgba(255,255,255,.35);}
+.bc a{color:rgba(255,255,255,.35);transition:color .2s;}.bc a:hover{color:#fff;}
+.loja-main{padding:48px 0 80px;}
+.loja-layout{display:grid;grid-template-columns:210px 1fr;gap:36px;}
+.sidebar-box{background:#fff;border:1px solid var(--gray-2);border-radius:14px;padding:20px;margin-bottom:14px;}
+.sb-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:14px;}
+.filter-btn{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--gray-4);transition:background .2s,color .2s;cursor:pointer;border:none;background:none;margin-bottom:3px;}
+.filter-btn:hover{background:var(--gray-1);}
+.filter-btn.active{background:var(--navy);color:#fff;}
+.loja-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap;}
+.search-bar{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--gray-2);border-radius:50px;padding:9px 16px;flex:1;max-width:300px;transition:border-color .2s;}
+.search-bar:focus-within{border-color:var(--navy);}
+.search-bar input{border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;width:100%;background:transparent;}
+.sort-sel{padding:9px 14px;border:1.5px solid var(--gray-2);border-radius:50px;font-family:'Syne',sans-serif;font-size:12px;font-weight:600;cursor:pointer;outline:none;background:#fff;transition:border-color .2s;}
+.sort-sel:focus{border-color:var(--navy);}
+.rc{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--gray-3);}
+.mf-toggle{display:none;background:var(--black);color:#fff;padding:10px 18px;border-radius:50px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.empty{text-align:center;padding:80px;color:var(--gray-3);}
+.empty h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;color:var(--black);}
+@media(max-width:768px){.loja-layout{grid-template-columns:1fr;}.sidebar{display:none;}.sidebar.open{display:block;}.mf-toggle{display:inline-flex;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a href="index.html" class="nav-logo">MI <span>FITNESS</span></a>
+    <div class="nav-links">
+      <a href="index.html">Início</a><a href="loja.html" class="active">Loja</a>
+      <a href="loja.html?cat=legging">Leggings</a><a href="loja.html?cat=conjunto">Conjuntos</a>
+      <a href="index.html#contato">Contato</a>
+    </div>
+    <div class="nav-actions">
+      <a href="carrinho.html" class="btn-cart" aria-label="Carrinho">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </a>
+      <a href="https://wa.me/5500000000000" target="_blank" class="btn-wpp-nav">WhatsApp</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a href="index.html">Início</a><a href="loja.html">Loja</a>
+  <a href="loja.html?cat=legging">Leggings</a><a href="loja.html?cat=conjunto">Conjuntos</a>
+  <a href="carrinho.html">Carrinho 🛒</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1 id="page-title">Toda a Coleção</h1>
+    <p>Qualidade premium · Entrega para todo o Brasil</p>
+    <div class="bc"><a href="index.html">Início</a><span>/</span><span id="bc-cur">Loja</span></div>
+  </div>
+</div>
+
+<section class="loja-main">
+  <div class="container">
+    <div class="loja-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-box">
+          <div class="sb-title">Categorias</div>
+          <button class="filter-btn active" data-cat="todos">Todos os Produtos</button>
+          <button class="filter-btn" data-cat="legging">Leggings</button>
+          <button class="filter-btn" data-cat="conjunto">Conjuntos</button>
+          <button class="filter-btn" data-cat="top">Tops</button>
+          <button class="filter-btn" data-cat="short">Shorts</button>
+        </div>
+        <div class="sidebar-box">
+          <div class="sb-title">Filtros</div>
+          <button class="filter-btn" id="f-dest">⭐ Destaques</button>
+        </div>
+      </aside>
+      <div>
+        <div class="loja-toolbar">
+          <button class="mf-toggle" id="mft">⚙ Filtros</button>
+          <div class="search-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="srch" placeholder="Buscar produto..."/>
+          </div>
+          <select class="sort-sel" id="sort">
+            <option value="default">Ordenar</option>
+            <option value="preco-asc">Menor Preço</option>
+            <option value="preco-desc">Maior Preço</option>
+            <option value="nome">Nome A-Z</option>
+          </select>
+          <span class="rc" id="rc">10 produtos</span>
+        </div>
+        <div class="product-grid" id="prod-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container"><div class="footer-bottom" style="border-top:none;padding-top:0;"><span style="color:rgba(255,255,255,.4)">© 2025 MI FITNESS</span><a href="index.html" style="color:rgba(255,255,255,.4)">← Início</a></div></div>
+</footer>
+<a href="https://wa.me/5500000000000" target="_blank" class="wpp-float" aria-label="WhatsApp" style="font-size:26px;text-decoration:none;">💬</a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('mmenu').classList.toggle('open'));
+document.getElementById('mft').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+
+let catAtual='todos',soDestaque=false,searchTerm='',sortMode='default';
+const params=new URLSearchParams(location.search);
+if(params.get('cat')){
+  catAtual=params.get('cat');
+  const names={legging:'Leggings',conjunto:'Conjuntos',top:'Tops',short:'Shorts'};
+  document.getElementById('page-title').textContent=names[catAtual]||'Loja';
+  document.getElementById('bc-cur').textContent=names[catAtual]||'Loja';
+  document.querySelectorAll('.filter-btn[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===catAtual));
+}
+
+function getFiltrados(){
+  let a=[...PRODUTOS];
+  if(catAtual!=='todos')a=a.filter(p=>p.categoria===catAtual);
+  if(soDestaque)a=a.filter(p=>p.destaque);
+  if(searchTerm)a=a.filter(p=>p.nome.toLowerCase().includes(searchTerm)||p.categoria.includes(searchTerm));
+  if(sortMode==='preco-asc')a.sort((x,y)=>x.preco-y.preco);
+  else if(sortMode==='preco-desc')a.sort((x,y)=>y.preco-x.preco);
+  else if(sortMode==='nome')a.sort((x,y)=>x.nome.localeCompare(y.nome));
+  return a;
+}
+function renderGrid(){
+  const a=getFiltrados();
+  const cats={legging:'Legging',conjunto:'Conjunto',top:'Top',short:'Short'};
+  document.getElementById('rc').textContent=`${a.length} produto${a.length!==1?'s':''}`;
+  if(!a.length){document.getElementById('prod-grid').innerHTML='<div class="empty"><h3>Nenhum produto encontrado</h3><p>Tente outra busca ou categoria.</p></div>';return;}
+  document.getElementById('prod-grid').innerHTML=a.map(p=>`<div class="product-card"><div class="product-card-img" onclick="location.href='produto.html?id=${p.id}'">${p.destaque?'<span class="product-card-badge">Destaque</span>':''}<img src="${p.imagem}" alt="${p.nome}" loading="lazy"/></div><div class="product-card-info"><div class="product-card-cat">${cats[p.categoria]||p.categoria}</div><div class="product-card-name">${p.nome}</div><div class="product-card-price">${formatarPreco(p.preco)}<small>em até 3x sem juros</small></div><div class="product-card-actions"><button class="btn-add-cart" onclick="addToCart(getProdutoById(${p.id}),getProdutoById(${p.id}).tamanhos[0])">+ Carrinho</button><button class="btn-view" onclick="location.href='produto.html?id=${p.id}'">👁</button></div></div></div>`).join('');
+}
+document.querySelectorAll('.filter-btn[data-cat]').forEach(btn=>{
+  btn.addEventListener('click',()=>{catAtual=btn.dataset.cat;document.querySelectorAll('.filter-btn[data-cat]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');soDestaque=false;document.getElementById('f-dest').classList.remove('active');renderGrid();});
+});
+document.getElementById('f-dest').addEventListener('click',function(){soDestaque=!soDestaque;this.classList.toggle('active',soDestaque);renderGrid();});
+document.getElementById('srch').addEventListener('input',function(){searchTerm=this.value.toLowerCase().trim();renderGrid();});
+document.getElementById('sort').addEventListener('change',function(){sortMode=this.value;renderGrid();});
+renderGrid();
+</script>
+</body>
+</html>
